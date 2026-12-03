@@ -23,7 +23,7 @@ done
 if [ $ok != 1 ]; then git checkout -- app/build.gradle.kts; echo "Build failed - version bump reverted." >&2; exit 1; fi
 mkdir -p build && cp app/build/outputs/apk/release/app-release.apk "build/malhaeyo-$name.apk"
 git add -A
-git commit -m "Release $name (v$new): ${1:-update}" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+git diff --cached --quiet || git commit -m "Release $name (v$new): ${1:-update}" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 git tag "v$new"
 git push && git push origin "v$new"
 "$GH" release create "v$new" "build/malhaeyo-$name.apk" --title "Version $name" --notes "${1:-}"
